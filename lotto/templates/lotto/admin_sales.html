@@ -1,0 +1,45 @@
+{% extends 'lotto/base.html' %}
+
+{% block title %}판매 내역{% endblock %}
+
+{% block content %}
+<h2>판매 내역</h2>
+
+<!-- 회차 필터 -->
+<form method="get">
+    <select name="round">
+        <option value="">전체 회차</option>
+        {% for round in rounds %}
+        <option value="{{ round.round_number }}"
+            {% if selected_round == round.round_number|stringformat:"s" %}selected{% endif %}
+            {{ round.round_number }}회
+        </option>
+        {% endfor %}
+    </select>
+    <button type="submit">조회</button>
+</form>
+
+<!-- 티켓 목록 -->
+<table>
+    <thead>
+        <tr>
+            <th>구매자</th>
+            <th>회차</th>
+            <th>구매일시</th>
+            <th>게임 수</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for ticket in tickets %}
+        <tr>
+            <td>{{ ticket.user.username }}</td>
+            <td>{{ ticket.round.round_number }}회</td>
+            <td>{{ ticket.purchased_at }}</td>
+            <td>{{ ticket.lottogame_set.count }}게임</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4">판매 내역이 없습니다.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

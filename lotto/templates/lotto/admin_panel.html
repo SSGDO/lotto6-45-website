@@ -1,0 +1,38 @@
+{% extends 'lotto/base.html' %}
+
+{% block title %}관리자 대시보드{% endblock %}
+
+{% block content %}
+<h2>관리자 대시보드</h2>
+
+<table>
+    <tr>
+        <th>전체 회차</th>
+        <td>{{ total_rounds }}회</td>
+    </tr>
+    <tr>
+        <th>전체 판매 티켓</th>
+        <td>{{ total_tickets }}장</td>
+    </tr>
+    <tr>
+        <th>전체 게임 수</th>
+        <td>{{ total_games }}게임</td>
+    </tr>
+    <tr>
+        <th>최근 회차</th>
+        <td>
+            {% if recent_round %}
+                {{ recent_round.round_number }}회
+                ({{ recent_round.draw_date }})
+                {% if recent_round.is_drawn %}추첨완료{% else %}대기중{% endif %}
+            {% else %}
+                없음
+            {% endif %}
+        </td>
+    </tr>
+</table>
+
+<a href="{% url 'lotto:admin_sales' %}">판매 내역</a>
+<a href="{% url 'lotto:admin_draw' %}">추첨 관리</a>
+<a href="{% url 'lotto:admin_winners' %}">당첨 내역</a>
+{% endblock %}

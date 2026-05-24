@@ -1,0 +1,66 @@
+{% extends 'lotto/base.html' %}
+
+{% block title %}복권 구매{% endblock %}
+
+{% block content %}
+<h2>복권 구매</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    <!-- 회차 선택 -->
+    <h3>회차 선택</h3>
+    <select name="round_id" required>
+        {% for round in rounds %}
+        <option value="{{ round.id }}">{{ round.round_number }}회 ({{ round.draw_date }})</option>
+        {% empty %}
+        <option disabled>판매 중인 회차가 없습니다</option>
+        {% endfor %}
+    </select>
+
+    <!-- 게임 수 선택 -->
+    <h3>게임 수</h3>
+    <select name="game_count" id="game_count">
+        <option value="1">1게임</option>
+        <option value="2">2게임</option>
+        <option value="3">3게임</option>
+        <option value="4">4게임</option>
+        <option value="5">5게임</option>
+    </select>
+
+    <!-- 게임 입력 -->
+    <div id="games">
+        {% for i in "12345" %}
+        <div class="game" id="game_{{ i }}" style="display:none;">
+            <h4>{{ i }}번 게임</h4>
+            <label>
+                <input type="checkbox" name="is_auto_{{ i }}" value="true">
+                자동
+            </label>
+            <div class="manual_nums">
+                {% for j in "123456" %}
+                <input type="number" name="num{{ j }}_{{ i }}"
+                       min="1" max="45" style="width:50px;">
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <button type="submit">구매하기</button>
+</form>
+
+<script>
+    // 게임 수에 따라 게임 입력란 표시
+    function updateGames() {
+        const count = parseInt(document.getElementById('game_count').value);
+        for (let i = 1; i <= 5; i++) {
+            const game = document.getElementById('game_' + i);
+            game.style.display = i <= count ? 'block' : 'none';
+        }
+    }
+
+    document.getElementById('game_count').addEventListener('change', updateGames);
+    updateGames();
+</script>
+{% endblock %}

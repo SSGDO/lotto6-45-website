@@ -1,0 +1,48 @@
+{% extends 'lotto/base.html' %}
+
+{% block title %}추첨 관리{% endblock %}
+
+{% block content %}
+<h2>추첨 관리</h2>
+
+<!-- 회차 생성 폼 -->
+<h3>회차 생성</h3>
+<form method="post">
+    {% csrf_token %}
+    <label>회차 번호: <input type="number" name="round_number" required></label>
+    <label>추첨일: <input type="date" name="draw_date" required></label>
+    <button type="submit">회차 생성</button>
+</form>
+
+<!-- 회차 목록 -->
+<h3>회차 목록</h3>
+<table>
+    <thead>
+        <tr>
+            <th>회차</th>
+            <th>추첨일</th>
+            <th>추첨 여부</th>
+            <th>액션</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for round in rounds %}
+        <tr>
+            <td>{{ round.round_number }}회</td>
+            <td>{{ round.draw_date }}</td>
+            <td>{% if round.is_drawn %}완료{% else %}대기중{% endif %}</td>
+            <td>
+                {% if not round.is_drawn %}
+                <form method="post" action="{% url 'lotto:do_draw' round.id %}">
+                    {% csrf_token %}
+                    <button type="submit">추첨 실행</button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4">등록된 회차가 없습니다.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

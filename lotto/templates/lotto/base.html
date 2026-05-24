@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Lotto 6/45{% endblock %}</title>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'lotto:index' %}">홈</a>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'lotto:purchase' %}">복권 구매</a>
+            <a href="{% url 'lotto:my_tickets' %}">내 티켓</a>
+            <a href="{% url 'lotto:check_winning' %}">당첨 확인</a>
+            {% if user.is_staff %}
+                <a href="{% url 'lotto:admin_panel' %}">관리자</a>
+            {% endif %}
+            <span>{{ user.username }}님</span>
+            <form method="post" action="{% url 'logout' %}" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit">로그아웃</button>
+            </form>
+        {% else %}
+            <a href="{% url 'login' %}">로그인</a>
+            <a href="{% url 'lotto:register' %}">회원가입</a>
+        {% endif %}
+    </nav>
+
+    {% block content %}
+    {% endblock %}
+</body>
+</html>

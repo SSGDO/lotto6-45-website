@@ -1,0 +1,44 @@
+{% extends 'lotto/base.html' %}
+
+{% block title %}내 티켓{% endblock %}
+
+{% block content %}
+<h2>내 티켓</h2>
+
+{% for ticket in tickets %}
+<div>
+    <h4>{{ ticket.round.round_number }}회 ({{ ticket.purchased_at }})</h4>
+    <table>
+        <thead>
+            <tr>
+                <th>게임</th>
+                <th>번호</th>
+                <th>구분</th>
+                <th>당첨 등수</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for game in ticket.lottogame_set.all %}
+            <tr>
+                <td>{{ forloop.counter }}번</td>
+                <td>
+                    {{ game.num1 }} {{ game.num2 }} {{ game.num3 }}
+                    {{ game.num4 }} {{ game.num5 }} {{ game.num6 }}
+                </td>
+                <td>{% if game.is_auto %}자동{% else %}수동{% endif %}</td>
+                <td>
+                    {% if ticket.round.is_drawn %}
+                        {% if game.rank %}{{ game.rank }}등{% else %}꽝{% endif %}
+                    {% else %}
+                        추첨 전
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% empty %}
+<p>구매한 티켓이 없습니다.</p>
+{% endfor %}
+{% endblock %}

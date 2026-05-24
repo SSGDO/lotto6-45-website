@@ -1,0 +1,36 @@
+{% extends 'lotto/base.html' %}
+
+{% block title %}당첨 확인{% endblock %}
+
+{% block content %}
+<h2>당첨 확인</h2>
+
+{% if games %}
+<p>총 당첨금액: {{ total_prize }}원</p>
+<table>
+    <thead>
+        <tr>
+            <th>회차</th>
+            <th>번호</th>
+            <th>등수</th>
+            <th>당첨금액</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for game in games %}
+        <tr>
+            <td>{{ game.ticket.round.round_number }}회</td>
+            <td>
+                {{ game.num1 }} {{ game.num2 }} {{ game.num3 }}
+                {{ game.num4 }} {{ game.num5 }} {{ game.num6 }}
+            </td>
+            <td>{{ game.rank }}등</td>
+            <td>{{ game.prize }}원</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>당첨 내역이 없습니다.</p>
+{% endif %}
+{% endblock %}
